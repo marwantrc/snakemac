@@ -4,9 +4,19 @@
 
 #include <terminal_ctrl.hpp>
 
+#include "position.h"
+
 bool running {true};
-bool menu {true};
-bool game {false};
+
+// état du jeu
+enum class GameState {
+    menu,
+    game,
+    gameover,
+};
+
+GameState state {GameState::menu};
+
 
 // dessine le menu du jeu
 void draw_menu() {
@@ -22,11 +32,10 @@ void draw_game() {
 
 // revient au menu depuis le jeu, et quitte le jeu depuis le menu
 void retour(){
-    if(menu == true){
+    if(state == GameState::menu){
         running = false;
-    } else if(game == true){
-        menu = true;
-        game = false;
+    } else if(state == GameState::game){
+        state = GameState::menu;
     }
 }
 
@@ -45,12 +54,12 @@ int main() {
         terminal_ctrl::set_cursor_position(1, 1);
 
         // fonctions appellées sur le menu
-        if(menu == true){
+        if(state == GameState::menu){
             draw_menu();
         }
 
         // fonctions appellées sur le jeu
-        if(game == true){
+        if(state == GameState::game){
             draw_game();
         }
 
@@ -62,8 +71,7 @@ int main() {
             }
 
             if (*key == terminal_ctrl::KeyCode::KEY_ENTER) {
-                menu = false;
-                game = true;
+                state = GameState::game;
             }
         }
 
