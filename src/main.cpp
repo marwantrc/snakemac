@@ -1,10 +1,14 @@
 #include <chrono>
 #include <iostream>
 #include <thread>
+#include <vector>
 
 #include <terminal_ctrl.hpp>
 
-#include "position.h"
+#include "position.hpp"
+#include "grid.hpp"
+#include "snake.hpp"
+
 
 bool running {true};
 
@@ -31,18 +35,9 @@ void draw_game()
     // on crée une grille
     Grid grid1{10, 20};
 
-    for(int y{0}; y <= grid1.height; y++)
-    {
-        for(int x{0}; x <= grid1.width; x++)
-        {
-            if((y == 0 or y == grid1.height) or (x == 0 or x == grid1.width)){
-                std::cout << "X";
-            } else {
-                std::cout << " ";
-            }
-        }
-        std::cout << "\n";
-    }
+    grid1.draw_grid();
+
+    std::cout << "\nAppuyez sur Echap pour revenir au menu\n";
 }
 
 // revient au menu depuis le jeu, et quitte le jeu depuis le menu
