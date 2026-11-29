@@ -2,3 +2,85 @@
 
 #include "snake.hpp"
 
+// crée un snake en tableau de coordonnées
+void Snake::init_snake(position start_pos, int size){
+    body.clear();
+    for(int x{0}; x < size; x++){
+        body.push_back({start_pos.x-x, start_pos.y});
+    }
+}
+
+// fait déplacer les coordonnées du snake
+void Snake::move_snake(){
+    if(body.size() <= 1){
+        return;
+    }
+
+    // on fait suivre le reste du corps
+    for(int x{static_cast<int>(body.size()) - 1}; x > 0; x--){
+        body[x] = body[x - 1];
+    }
+    
+    position& head = body[0];
+
+    // on déplace la tête en fonction de la direction du snake
+    switch (snake_dir)
+    {
+        case Direction::up:
+            head = {head.x, head.y - 1};    
+            break;
+        case Direction::right:
+            head = {head.x + 1, head.y};
+            break;
+        case Direction::left:
+            head = {head.x - 1, head.y};
+            break;
+        case Direction::down:
+            head = {head.x, head.y + 1};
+            break;
+    }
+}
+
+// vérifie que le snake ne se heurte pas lui-même
+bool Snake::snake_hurting_himself(){
+    if(body.size() <= 1){
+        return false;
+    }
+
+    for(int x{1}; x < static_cast<int>(body.size()); x++){
+        if(body[0] == body[x]){
+            return true;
+        } 
+    }
+    return false;
+}
+
+
+// on évite les demi-tours brusques 
+void Snake::change_direction(terminal_ctrl::KeyCode key) {
+    switch (key) {
+        case terminal_ctrl::KeyCode::KEY_RIGHT:
+            if (snake_dir != Direction::left) {
+                snake_dir = Direction::right;
+            }
+            break;
+            case terminal_ctrl::KeyCode::KEY_LEFT:
+            if (snake_dir != Direction::right) {
+                snake_dir = Direction::left;
+            }
+            break;
+            case terminal_ctrl::KeyCode::KEY_UP:
+            if (snake_dir != Direction::down) {
+                snake_dir = Direction::up;
+            }
+            break;
+            case terminal_ctrl::KeyCode::KEY_DOWN:
+            if (snake_dir != Direction::up) {
+                snake_dir = Direction::down;
+            }
+            break;
+        default:
+            break;
+    }
+}
+
