@@ -1,32 +1,51 @@
 #include <chrono>
 #include <iostream>
 #include <thread>
+#include <vector>
 
 #include <terminal_ctrl.hpp>
 
+#include "position.hpp"
+#include "grid.hpp"
+#include "snake.hpp"
+
+
 bool running {true};
-bool menu {true};
-bool game {false};
+
+// état du jeu
+enum class GameState {
+    menu,
+    game,
+    gameover,
+};
+
+GameState state {GameState::menu};
 
 // dessine le menu du jeu
-void draw_menu() {
+void draw_menu()
+{
     std::cout << "Snake template\n";
     std::cout << "Appuyez sur Echap pour quitter\n";
     std::cout << "Lancez le jeu avec Entrée\n";
 }
 
 // dessine le jeu
-void draw_game() {
-    std::cout << "en jeu\n";
+void draw_game()
+{
+    // on crée une grille
+    Grid grid1{10, 20};
+
+    grid1.draw_grid();
+
+    std::cout << "\nAppuyez sur Echap pour revenir au menu\n";
 }
 
 // revient au menu depuis le jeu, et quitte le jeu depuis le menu
 void retour(){
-    if(menu == true){
+    if(state == GameState::menu){
         running = false;
-    } else if(game == true){
-        menu = true;
-        game = false;
+    } else if(state == GameState::game){
+        state = GameState::menu;
     }
 }
 
@@ -45,12 +64,12 @@ int main() {
         terminal_ctrl::set_cursor_position(1, 1);
 
         // fonctions appellées sur le menu
-        if(menu == true){
+        if(state == GameState::menu){
             draw_menu();
         }
 
         // fonctions appellées sur le jeu
-        if(game == true){
+        if(state == GameState::game){
             draw_game();
         }
 
@@ -62,8 +81,7 @@ int main() {
             }
 
             if (*key == terminal_ctrl::KeyCode::KEY_ENTER) {
-                menu = false;
-                game = true;
+                state = GameState::game;
             }
         }
 
