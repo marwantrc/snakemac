@@ -17,17 +17,32 @@ enum class GameState {
 
 GameState state {GameState::menu};
 
-
 // dessine le menu du jeu
-void draw_menu() {
+void draw_menu()
+{
     std::cout << "Snake template\n";
     std::cout << "Appuyez sur Echap pour quitter\n";
     std::cout << "Lancez le jeu avec Entrée\n";
 }
 
 // dessine le jeu
-void draw_game() {
-    std::cout << "en jeu\n";
+void draw_game()
+{
+    // on crée une grille
+    Grid grid1{10, 20};
+
+    for(int y{0}; y <= grid1.height; y++)
+    {
+        for(int x{0}; x <= grid1.width; x++)
+        {
+            if((y == 0 or y == grid1.height) or (x == 0 or x == grid1.width)){
+                std::cout << "X";
+            } else {
+                std::cout << " ";
+            }
+        }
+        std::cout << "\n";
+    }
 }
 
 // revient au menu depuis le jeu, et quitte le jeu depuis le menu
