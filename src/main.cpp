@@ -29,15 +29,14 @@ void draw_menu()
     std::cout << "Lancez le jeu avec Entrée\n";
 }
 
-// dessine le jeu
-void draw_game()
+Grid grid{10, 20};
+Snake snake{};
+
+void start_new_game()
 {
-    // on crée une grille
-    Grid grid1{10, 20};
-
-    grid1.draw_grid();
-
-    std::cout << "\nAppuyez sur Echap pour revenir au menu\n";
+    grid.init_walls();
+    snake.init_snake({10, 5}, 4);
+    state = GameState::game;
 }
 
 // revient au menu depuis le jeu, et quitte le jeu depuis le menu
@@ -68,11 +67,6 @@ int main() {
             draw_menu();
         }
 
-        // fonctions appellées sur le jeu
-        if(state == GameState::game){
-            draw_game();
-        }
-
         // Vide toutes les touches en attente sans bloquer la boucle de jeu
         while (std::optional<terminal_ctrl::KeyCode> const key { terminal_ctrl::get_key_non_blocking() }) {
 
@@ -80,8 +74,12 @@ int main() {
                 retour();
             }
 
-            if (*key == terminal_ctrl::KeyCode::KEY_ENTER) {
-                state = GameState::game;
+            if (*key == terminal_ctrl::KeyCode::KEY_ENTER and state == GameState::menu) {
+                start_new_game();
+            }
+
+            if (state == GameState::game){
+                snake.change_direction(*key);
             }
         }
 
