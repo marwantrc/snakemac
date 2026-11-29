@@ -2,29 +2,20 @@
 
 #include "grid.hpp"
 
-// dessiner un grid
-void Grid::draw_grid(){
-
-    for(int y{0}; y <= height; y++)
-    {
-        for(int x{0}; x <= width; x++)
-        {
-            if((y == 0 or y == height) or (x == 0 or x == width)){
-                std::cout << "X";
-
-            } else {
-                std::cout << " ";
+void Grid::init_walls(){
+    for(int x{0}; x < width; x++){
+        for(int y{0}; y < height; y++){
+            if((x == 0 or x == width) or (y == 0 or y == height)){
+                walls.push_back({x,y});
             }
         }
-        std::cout << "\n";
     }
 }
 
-// prend 2 coordonnées en entrée et regarde si la position correspond à un mur
-bool Grid::is_wall(int x, int y){
-    if((y == 0 or y == height) or (x == 0 or x == width)){
+bool Grid::is_wall(position tile){
+    if((tile.x <= 0 or tile.x >= width) or (tile.y <= 0 or tile.y >= height)){
         return true;
-    } else {
+    } else{
         return false;
     }
 }

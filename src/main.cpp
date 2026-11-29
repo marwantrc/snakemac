@@ -34,8 +34,9 @@ void draw_game()
 {
     // on crée une grille
     Grid grid1{10, 20};
+    Snake snake{};
 
-    grid1.draw_grid();
+    grid1.init_walls();
 
     std::cout << "\nAppuyez sur Echap pour revenir au menu\n";
 }
