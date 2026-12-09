@@ -5,9 +5,9 @@ struct position{
     int x{0};
     int y{0};
 
-    // modifie la condition de vérité de l'opérateur ==
-    bool operator==(position const &a, position const &b){
-        return a.x == b.x && a.y == b.y;
+    bool operator==(position const &b) const {
+        return x == b.x && y == b.y;
     }
-}
+};
+
 #endif

@@ -9,7 +9,6 @@
 #include "grid.hpp"
 #include "snake.hpp"
 
-
 bool running {true};
 
 // état du jeu
@@ -29,14 +28,37 @@ void draw_menu()
     std::cout << "Lancez le jeu avec Entrée\n";
 }
 
-Grid grid{10, 20};
+Grid grid{10, 10};
 Snake snake{};
 
+// initialise le jeu
 void start_new_game()
 {
+    terminal_ctrl::clear_screen();
+    terminal_ctrl::set_cursor_position(1, 1);
     grid.init_walls();
-    snake.init_snake({10, 5}, 4);
+    snake.init_snake({8, 5}, 4);
     state = GameState::game;
+}
+
+// dessine le jeu
+void draw()
+{
+    for(int y{0}; y <= grid.height; y++)
+    {
+        for(int x{0}; x <= grid.width; x++)
+        {
+            // dessine le tableau
+            if(grid.is_wall({x, y})){
+                std::cout << "X";
+            } else if (snake.is_snake({x, y})){
+                std::cout << "o";
+            } else {
+                std::cout << " ";
+            }
+        }
+        std::cout << "\n";
+    }
 }
 
 // revient au menu depuis le jeu, et quitte le jeu depuis le menu
@@ -76,6 +98,7 @@ int main() {
 
             if (*key == terminal_ctrl::KeyCode::KEY_ENTER and state == GameState::menu) {
                 start_new_game();
+                draw();
             }
 
             if (state == GameState::game){
@@ -84,7 +107,7 @@ int main() {
         }
 
         // Simule une frame avec une pause: ajustez la durée pour changer la vitesse du jeu
-        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+        std::this_thread::sleep_for(std::chrono::milliseconds(10));
     }
 
     terminal_ctrl::restore_default_attributes();

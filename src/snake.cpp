@@ -55,6 +55,17 @@ bool Snake::snake_hurting_himself(){
     return false;
 }
 
+// est-ce qu'une position donnée est celle d'un élément du snake
+bool Snake::is_snake(position tile){
+    for(int x{0}; x <= static_cast<int>(body.size()); x++)
+    {
+        if (tile.x == body[x].x and tile.y == body[x].y)
+        {
+            return true;
+        }
+    }
+    return false;
+}
 
 // on évite les demi-tours brusques 
 void Snake::change_direction(terminal_ctrl::KeyCode key) {
