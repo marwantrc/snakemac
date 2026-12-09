@@ -39,6 +39,9 @@ void Snake::move_snake(){
             head = {head.x, head.y + 1};
             break;
     }
+
+    // pour faire en sorte que le snake compare sa future dir avec la vraie dir qu'il avait avant, et pas juste celle de la touche pressée
+    last_snake_dir = snake_dir;
 }
 
 // vérifie que le snake ne se heurte pas lui-même
@@ -71,22 +74,22 @@ bool Snake::is_snake(position tile){
 void Snake::change_direction(terminal_ctrl::KeyCode key) {
     switch (key) {
         case terminal_ctrl::KeyCode::KEY_RIGHT:
-            if (snake_dir != Direction::left) {
+            if (last_snake_dir != Direction::left) {
                 snake_dir = Direction::right;
             }
             break;
             case terminal_ctrl::KeyCode::KEY_LEFT:
-            if (snake_dir != Direction::right) {
+            if (last_snake_dir != Direction::right) {
                 snake_dir = Direction::left;
             }
             break;
             case terminal_ctrl::KeyCode::KEY_UP:
-            if (snake_dir != Direction::down) {
+            if (last_snake_dir != Direction::down) {
                 snake_dir = Direction::up;
             }
             break;
             case terminal_ctrl::KeyCode::KEY_DOWN:
-            if (snake_dir != Direction::up) {
+            if (last_snake_dir != Direction::up) {
                 snake_dir = Direction::down;
             }
             break;

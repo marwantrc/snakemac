@@ -37,7 +37,7 @@ void start_new_game()
     terminal_ctrl::clear_screen();
     terminal_ctrl::set_cursor_position(1, 1);
     grid.init_walls();
-    snake.init_snake({8, 5}, 4);
+    snake.init_snake({1, 5}, 3);
     state = GameState::game;
 }
 
@@ -54,12 +54,13 @@ void draw()
             } else if (snake.is_snake({x, y})){
                 std::cout << "o";
             } else {
-                std::cout << " ";
+                std::cout << ".";
             }
         }
         std::cout << "\n";
     }
 }
+
 
 // revient au menu depuis le jeu, et quitte le jeu depuis le menu
 void retour(){
@@ -88,6 +89,11 @@ int main() {
         if(state == GameState::menu){
             draw_menu();
         }
+        
+        if(state == GameState::game){
+            snake.move_snake();
+            draw();
+        }
 
         // Vide toutes les touches en attente sans bloquer la boucle de jeu
         while (std::optional<terminal_ctrl::KeyCode> const key { terminal_ctrl::get_key_non_blocking() }) {
@@ -98,16 +104,15 @@ int main() {
 
             if (*key == terminal_ctrl::KeyCode::KEY_ENTER and state == GameState::menu) {
                 start_new_game();
-                draw();
             }
-
+            
             if (state == GameState::game){
                 snake.change_direction(*key);
             }
         }
 
         // Simule une frame avec une pause: ajustez la durée pour changer la vitesse du jeu
-        std::this_thread::sleep_for(std::chrono::milliseconds(10));
+        std::this_thread::sleep_for(std::chrono::milliseconds(200));
     }
 
     terminal_ctrl::restore_default_attributes();

@@ -21,6 +21,7 @@ struct Snake{
     };
 
     Direction snake_dir = Direction::right;
+    Direction last_snake_dir = Direction::right;
 
     int score{0};
 
