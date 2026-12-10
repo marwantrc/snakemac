@@ -1,0 +1,17 @@
+#ifndef FOOD_HPP
+#define FOOD_HPP
+
+#include <vector>
+
+#include "position.hpp"
+
+
+struct Food
+{
+    // fait spawn la nourriture dans la map
+    position pos{};
+
+    void spawn_food(Grid grid, Snake snake);
+};
+
+#endif

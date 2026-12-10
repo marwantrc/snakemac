@@ -8,6 +8,8 @@
 #include "position.hpp"
 #include "grid.hpp"
 #include "snake.hpp"
+#include "food.hpp"
+
 
 bool running {true};
 
@@ -28,17 +30,19 @@ void draw_menu()
     std::cout << "Lancez le jeu avec Entrée\n";
 }
 
-Grid grid{10, 10};
+Grid grid{20, 20};
 Snake snake{};
+Food food{};
 
 // initialise le jeu
 void start_new_game()
 {
+    state = GameState::game;
     terminal_ctrl::clear_screen();
     terminal_ctrl::set_cursor_position(1, 1);
     grid.init_walls();
     snake.init_snake({1, 5}, 3);
-    state = GameState::game;
+    food.spawn_food(grid, snake);
 }
 
 // dessine le jeu
@@ -53,8 +57,10 @@ void draw()
                 std::cout << "X";
             } else if (snake.is_snake({x, y})){
                 std::cout << "o";
+            } else if(x == food.pos.x and y == food.pos.y){
+                std::cout << "Z";
             } else {
-                std::cout << ".";
+                std::cout << " ";
             }
         }
         std::cout << "\n";
