@@ -4,7 +4,7 @@
 #include "snake.hpp"
 #include "food.hpp"
 
-
+// module random de la librairie sil de Jules copiée-collée sans vergogne après de nombreuses tentatives infructueuses de faire fonctionner le random par moi-même
 static auto& generator()
 {
     static std::default_random_engine gen{std::random_device{}()};
@@ -47,5 +47,13 @@ void Food::spawn_food(Grid grid, Snake snake)
         int random_y {random_int(0, grid.height)};
 
         pos = {random_x, random_y};
+    }
+}
+
+void Food::grow_snake(Grid grid, Snake snake)
+{
+    if(pos == snake.body[0]){
+        spawn_food(grid, snake);
+        // snake.body.push_back({,});
     }
 }

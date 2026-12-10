@@ -12,6 +12,7 @@ struct Food
     position pos{};
 
     void spawn_food(Grid grid, Snake snake);
+    void grow_snake(Grid grid, Snake snake);
 };
 
 #endif
