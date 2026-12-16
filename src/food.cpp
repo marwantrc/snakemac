@@ -42,7 +42,7 @@ void Food::spawn_food(Grid grid, Snake snake)
     pos = {random_x, random_y};
 
     // check si la nourriture est pas déjà à la position d'un mur ou du snake
-    while(grid.is_wall(pos) and snake.is_snake(pos)){
+    while(grid.is_wall(pos) or snake.is_snake(pos)){
         int random_x {random_int(0, grid.width)};
         int random_y {random_int(0, grid.height)};
 
@@ -50,10 +50,11 @@ void Food::spawn_food(Grid grid, Snake snake)
     }
 }
 
-void Food::grow_snake(Grid grid, Snake snake)
+void Food::grow_snake(Grid grid, Snake& snake)
 {
     if(pos == snake.body[0]){
+        snake.body.push_back(snake.body.back());
         spawn_food(grid, snake);
-        // snake.body.push_back({,});
+        score++ ;
     }
 }

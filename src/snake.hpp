@@ -27,7 +27,10 @@ struct Snake{
 
     void init_snake(position start_pos, int start_size);
     void move_snake();
-    bool snake_hurting_himself();
+
+    bool hurting_himself();
+    bool hurting_wall(Grid& grid);
+
     bool is_snake(position tile);
     void change_direction(terminal_ctrl::KeyCode key);
 };

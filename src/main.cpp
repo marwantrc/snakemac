@@ -30,7 +30,7 @@ void draw_menu()
 }
 
 // on initialise les objets
-Grid grid{20, 20};
+Grid grid{40, 20};
 Snake snake{};
 Food food{};
 
@@ -43,6 +43,7 @@ void start_new_game()
     grid.init_walls();
     snake.init_snake({1, 5}, 3);
     food.spawn_food(grid, snake);
+    food.score = 0;
 }
 
 // dessine le jeu
@@ -71,7 +72,7 @@ void draw()
 void retour(){
     if(state == GameState::menu){
         running = false;
-    } else if(state == GameState::game){
+    } else if(state == GameState::game or state == GameState::gameover){
         state = GameState::menu;
     }
 }
@@ -95,8 +96,23 @@ int main() {
         
         if(state == GameState::game){
             snake.move_snake();
+            
+            // collisions
+            if(snake.hurting_himself() or snake.hurting_wall(grid)){
+                state = GameState::gameover;
+            }
+
             food.grow_snake(grid, snake);
             draw();
+
+        }
+
+        if(state == GameState::gameover){
+            terminal_ctrl::clear_screen();
+            std::cout << "tu as fait un score de " << food.score << " !\n";
+            std::cout << "gros nul!! appuie sur entrée pour recommencer\n";
+            std::cout << "appuie sur echap pour revenir au menu\n";
+
         }
 
         // touches non bloquantes
@@ -106,7 +122,7 @@ int main() {
                 retour();
             }
 
-            if (*key == terminal_ctrl::KeyCode::KEY_ENTER and state == GameState::menu) {
+            if (*key == terminal_ctrl::KeyCode::KEY_ENTER and (state == GameState::menu or state == GameState::gameover)) {
                 start_new_game();
             }
             

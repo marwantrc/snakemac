@@ -3,8 +3,8 @@
 #include "grid.hpp"
 
 void Grid::init_walls(){
-    for(int x{0}; x < width; x++){
-        for(int y{0}; y < height; y++){
+    for(int x{0}; x <= width; x++){
+        for(int y{0}; y <= height; y++){
             if((x == 0 or x == width) or (y == 0 or y == height)){
                 walls.push_back({x,y});
             }

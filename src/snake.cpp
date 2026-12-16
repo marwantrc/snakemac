@@ -8,6 +8,8 @@ void Snake::init_snake(position start_pos, int size){
     for(int x{0}; x < size; x++){
         body.push_back({start_pos.x-x, start_pos.y});
     }
+
+    snake_dir = Direction::right;
 }
 
 // fait déplacer les coordonnées du snake
@@ -45,10 +47,7 @@ void Snake::move_snake(){
 }
 
 // vérifie que le snake ne se heurte pas lui-même
-bool Snake::snake_hurting_himself(){
-    if(body.size() <= 1){
-        return false;
-    }
+bool Snake::hurting_himself(){
 
     for(int x{1}; x < static_cast<int>(body.size()); x++){
         if(body[0] == body[x]){
@@ -58,9 +57,20 @@ bool Snake::snake_hurting_himself(){
     return false;
 }
 
+// vérifie que le snake ne heurte pas un mur
+bool Snake::hurting_wall(Grid& grid){
+    
+    for(int x{0}; x <= static_cast<int>(grid.walls.size()); x++){
+        if(body[0] == grid.walls[x]){
+            return true;
+        }
+    }
+    return false;
+}
+
 // est-ce qu'une position donnée est celle d'un élément du snake
 bool Snake::is_snake(position tile){
-    for(int x{0}; x <= static_cast<int>(body.size()); x++)
+    for(int x{0}; x < static_cast<int>(body.size()); x++)
     {
         if (tile.x == body[x].x and tile.y == body[x].y)
         {
