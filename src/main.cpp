@@ -2,13 +2,14 @@
 #include <iostream>
 #include <thread>
 #include <vector>
-
 #include <terminal_ctrl.hpp>
 
 #include "position.hpp"
 #include "grid.hpp"
 #include "snake.hpp"
+#include "food.hpp"
 
+// détermine si le jeu est actif ou pas
 bool running {true};
 
 // état du jeu
@@ -28,17 +29,21 @@ void draw_menu()
     std::cout << "Lancez le jeu avec Entrée\n";
 }
 
-Grid grid{10, 10};
+// on initialise les objets
+Grid grid{40, 20};
 Snake snake{};
+Food food{};
 
 // initialise le jeu
 void start_new_game()
 {
+    state = GameState::game;
     terminal_ctrl::clear_screen();
     terminal_ctrl::set_cursor_position(1, 1);
     grid.init_walls();
     snake.init_snake({1, 5}, 3);
-    state = GameState::game;
+    food.spawn_food(grid, snake);
+    food.score = 0;
 }
 
 // dessine le jeu
@@ -53,56 +58,71 @@ void draw()
                 std::cout << "X";
             } else if (snake.is_snake({x, y})){
                 std::cout << "o";
+            } else if(x == food.pos.x and y == food.pos.y){
+                std::cout << "Z";
             } else {
-                std::cout << ".";
+                std::cout << " ";
             }
         }
         std::cout << "\n";
     }
 }
 
-
 // revient au menu depuis le jeu, et quitte le jeu depuis le menu
 void retour(){
     if(state == GameState::menu){
         running = false;
-    } else if(state == GameState::game){
+    } else if(state == GameState::game or state == GameState::gameover){
         state = GameState::menu;
     }
 }
 
 int main() {
-    // Active le mode "raw" du terminal sous Linux et MacOS pour lire les touches sans appuyer sur Entrée. Sous Windows, ne fait rien car _getch() lit déjà les touches directement
-    // Ce mode raw est automatiquement désactivé à la fin du programme
+    // mode raw linux
     terminal_ctrl::RawModeGuard raw_mode {};
     terminal_ctrl::save_default_attributes();
 
-    // Cache le curseur pour éviter les clignotements pendant le redessin.
+    // cache le curseur
     terminal_ctrl::set_cursor_visibility(false);
 
     while (running) {
-        // Efface l'écran et replace le curseur en haut à gauche
         terminal_ctrl::clear_screen();
         terminal_ctrl::set_cursor_position(1, 1);
 
-        // fonctions appellées sur le menu
+        // fonctions appellées sur le menu et le jeu
         if(state == GameState::menu){
             draw_menu();
         }
         
         if(state == GameState::game){
             snake.move_snake();
+            
+            // collisions
+            if(snake.hurting_himself() or snake.hurting_wall(grid)){
+                state = GameState::gameover;
+            }
+
+            food.grow_snake(grid, snake);
             draw();
+
         }
 
-        // Vide toutes les touches en attente sans bloquer la boucle de jeu
+        if(state == GameState::gameover){
+            terminal_ctrl::clear_screen();
+            std::cout << "tu as fait un score de " << food.score << " !\n";
+            std::cout << "gros nul!! appuie sur entrée pour recommencer\n";
+            std::cout << "appuie sur echap pour revenir au menu\n";
+
+        }
+
+        // touches non bloquantes
         while (std::optional<terminal_ctrl::KeyCode> const key { terminal_ctrl::get_key_non_blocking() }) {
 
             if (*key == terminal_ctrl::KeyCode::KEY_ESCAPE) {
                 retour();
             }
 
-            if (*key == terminal_ctrl::KeyCode::KEY_ENTER and state == GameState::menu) {
+            if (*key == terminal_ctrl::KeyCode::KEY_ENTER and (state == GameState::menu or state == GameState::gameover)) {
                 start_new_game();
             }
             
@@ -110,13 +130,10 @@ int main() {
                 snake.change_direction(*key);
             }
         }
-
-        // Simule une frame avec une pause: ajustez la durée pour changer la vitesse du jeu
         std::this_thread::sleep_for(std::chrono::milliseconds(200));
     }
 
     terminal_ctrl::restore_default_attributes();
-    // Restaure le curseur et efface l'écran avant de quitter
     terminal_ctrl::set_cursor_visibility(true);
     terminal_ctrl::clear_screen();
 }
