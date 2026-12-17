@@ -24,7 +24,7 @@ enum class GameState {
 
 GameState state {GameState::menu};
 
-// Pour créer l'indication d'une touche à l'écran
+// Pour dessiner l'indication d'une touche à l'écran
 void draw_key(std::string key, std::string desc,terminal_ctrl::ColorCode color){
     terminal_ctrl::set_text_color(color);
     terminal_ctrl::set_font_style(terminal_ctrl::FontStyle::BOLD);
