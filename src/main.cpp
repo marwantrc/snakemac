@@ -9,16 +9,15 @@
 #include "snake.hpp"
 #include "food.hpp"
 
-// détermine si le jeu est actif ou pas
 bool running {true};
-
-// détermine si le tableau a été créé
 bool set_grid {false};
+bool use_zqsd {false};
 
 // état du jeu
 enum class GameState {
     menu,
     choice,
+    settings,
     game,
     gameover,
 };
@@ -29,8 +28,9 @@ GameState state {GameState::menu};
 void draw_menu()
 {
     std::cout << "SNAKE V.0.0.1\n";
-    std::cout << "Appuyez sur Echap pour quitter\n";
-    std::cout << "Lancez le jeu avec Entrée\n";
+    std::cout << "ECHAP : Quitter le jeu\n";
+    std::cout << "ENTER : Lancer le jeu\n";
+    std::cout << "C : Options\n";
 }
 
 // on initialise les objets
@@ -45,7 +45,16 @@ void draw_choice()
     std::cout << "Choisissez la taille du plateau :\n";
     std::cout << "1. Petit (15x15)\n";
     std::cout << "2. Moyen (20x20)\n";
-    std::cout << "3. Grand (30x20)\n";
+    std::cout << "3. Grand (30x30)\n";
+}
+
+void draw_settings(){
+    terminal_ctrl::clear_screen();
+    terminal_ctrl::set_cursor_position(1, 1);
+    std::cout << "OPTIONS\n";
+    std::cout << "1. Fleches\n";
+    std::cout << "2. ZQSD\n";
+    std::cout << "ECHAP : Retour\n";
 }
 
 // initialise le jeu
@@ -93,7 +102,7 @@ void draw()
 void retour(){
     if(state == GameState::menu){
         running = false;
-    } else if(state == GameState::game or state == GameState::gameover or state == GameState::choice){
+    } else if(state == GameState::game or state == GameState::gameover or state == GameState::choice or state == GameState::settings){
         state = GameState::menu;
     }
 }
@@ -117,6 +126,10 @@ int main() {
 
         if(state == GameState::choice){
             draw_choice();
+        }
+
+        if (state == GameState::settings) {
+            draw_settings();
         }
         
         if(state == GameState::game){
@@ -143,11 +156,12 @@ int main() {
         // touches non bloquantes
         while (std::optional<terminal_ctrl::KeyCode> const key { terminal_ctrl::get_key_non_blocking() }) {
 
-            if (*key == terminal_ctrl::KeyCode::KEY_ESCAPE){
+            std::cout << static_cast<int>(*key) << std::flush;
+            if (key == terminal_ctrl::KeyCode::KEY_ESCAPE){
                 retour();
             }
 
-            if (*key == terminal_ctrl::KeyCode::KEY_ENTER){
+            if (key == terminal_ctrl::KeyCode::KEY_ENTER){
                 if (state == GameState::menu){
                     state = GameState::choice;
                 } else if (state == GameState::gameover){
@@ -155,14 +169,49 @@ int main() {
                 } 
             }
 
-            if (state == GameState::choice){
-                if      (*key == terminal_ctrl::KeyCode::KEY_1) choose_size(15);
-                else if (*key == terminal_ctrl::KeyCode::KEY_2) choose_size(20);
-                else if (*key == terminal_ctrl::KeyCode::KEY_3) choose_size(30);
+            if (state == GameState::menu) {
+                if (key == terminal_ctrl::KeyCode::KEY_c) {
+                    state = GameState::settings;
+                }
             }
-            
-            if (state == GameState::game){
-                snake.change_direction(*key);
+
+            if (state == GameState::choice){
+                if      (key == terminal_ctrl::KeyCode::KEY_1) choose_size(15);
+                else if (key == terminal_ctrl::KeyCode::KEY_2) choose_size(20);
+                else if (key == terminal_ctrl::KeyCode::KEY_3) choose_size(30);
+            }
+
+
+            if (state == GameState::settings) {
+                if (key == terminal_ctrl::KeyCode::KEY_1) {
+                    use_zqsd = false;
+                    state = GameState::menu;
+                }
+                if (key == terminal_ctrl::KeyCode::KEY_2) {
+                    use_zqsd = true;
+                    state = GameState::menu;
+                }
+            }
+                        
+            if (state == GameState::game) {
+                terminal_ctrl::KeyCode k = *key;
+
+                if (use_zqsd) {
+                    if (k == terminal_ctrl::KeyCode::KEY_z) {
+                        k = terminal_ctrl::KeyCode::KEY_UP;
+                    }
+                    if (k == terminal_ctrl::KeyCode::KEY_q) {
+                        k = terminal_ctrl::KeyCode::KEY_LEFT;
+                    }
+                    if (k == terminal_ctrl::KeyCode::KEY_s) {
+                        k = terminal_ctrl::KeyCode::KEY_DOWN;
+                    }
+                    if (k == terminal_ctrl::KeyCode::KEY_d) {
+                        k = terminal_ctrl::KeyCode::KEY_RIGHT;
+                    }
+                }
+
+                snake.change_direction(k);
             }
         }
         std::this_thread::sleep_for(std::chrono::milliseconds(200));
