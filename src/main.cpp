@@ -27,10 +27,39 @@ GameState state {GameState::menu};
 // dessine le menu du jeu
 void draw_menu()
 {
-    std::cout << "SNAKE V.0.0.1\n";
-    std::cout << "ECHAP : Quitter le jeu\n";
-    std::cout << "ENTER : Lancer le jeu\n";
-    std::cout << "C : Options\n";
+    terminal_ctrl::set_text_color(terminal_ctrl::ColorCode::LIGHTCYAN);
+
+    std::cout << "╔════════════════╗\n";
+    std::cout << "║    A BASIC     ║\n";
+    std::cout << "║   ▄▖▖ ▖▄▖▖▖▄▖  ║\n";
+    std::cout << "║   ▚ ▛▖▌▌▌▙▘▙▖  ║\n";
+    std::cout << "║   ▄▌▌▝▌▛▌▌▌▙▖  ║\n";
+    std::cout << "║                ║\n";
+    std::cout << "╚════════════════╝\n";
+
+    terminal_ctrl::restore_default_attributes();
+
+    std::cout << "\n";
+    
+    terminal_ctrl::set_text_color(terminal_ctrl::ColorCode::LIGHTCYAN);
+    terminal_ctrl::set_font_style(terminal_ctrl::FontStyle::BOLD);
+    std::cout << "[ENTER]";
+    terminal_ctrl::restore_default_attributes();
+    std::cout << " : Lancer le jeu\n";
+
+    terminal_ctrl::set_text_color(terminal_ctrl::ColorCode::LIGHTCYAN);
+    terminal_ctrl::set_font_style(terminal_ctrl::FontStyle::BOLD);
+    std::cout << "[C]";
+    terminal_ctrl::restore_default_attributes();
+    std::cout << "     : Options\n";
+
+    std::cout << "\n";
+
+    terminal_ctrl::set_text_color(terminal_ctrl::ColorCode::LIGHTRED);
+    terminal_ctrl::set_font_style(terminal_ctrl::FontStyle::BOLD);
+    std::cout << "[ECHAP]";
+    terminal_ctrl::restore_default_attributes();
+    std::cout << " : Quitter le jeu\n";
 }
 
 // on initialise les objets
@@ -42,19 +71,113 @@ void draw_choice()
 {
     terminal_ctrl::clear_screen();
     terminal_ctrl::set_cursor_position(1, 1);
-    std::cout << "Choisissez la taille du plateau :\n";
-    std::cout << "1. Petit (15x15)\n";
-    std::cout << "2. Moyen (20x20)\n";
-    std::cout << "3. Grand (30x30)\n";
+
+    terminal_ctrl::set_text_color(terminal_ctrl::ColorCode::LIGHTCYAN);
+    terminal_ctrl::set_font_style(terminal_ctrl::FontStyle::BOLD);
+    std::cout << "╔════════════════════════════╗\n";
+    std::cout << "║     TAILLE DU PLATEAU      ║\n";
+    std::cout << "╚════════════════════════════╝\n";
+    terminal_ctrl::restore_default_attributes();
+
+    std::cout << "\n";
+
+    terminal_ctrl::set_text_color(terminal_ctrl::ColorCode::LIGHTCYAN);
+    terminal_ctrl::set_font_style(terminal_ctrl::FontStyle::BOLD);
+    std::cout << "[1]";
+    terminal_ctrl::restore_default_attributes();
+    std::cout << " : Petit  (15x15)  ▪\n";
+
+    terminal_ctrl::set_text_color(terminal_ctrl::ColorCode::LIGHTCYAN);
+    terminal_ctrl::set_font_style(terminal_ctrl::FontStyle::BOLD);
+    std::cout << "[2]";
+    terminal_ctrl::restore_default_attributes();
+    std::cout << " : Moyen  (20x20)  ▪▪\n";
+
+    terminal_ctrl::set_text_color(terminal_ctrl::ColorCode::LIGHTCYAN);
+    terminal_ctrl::set_font_style(terminal_ctrl::FontStyle::BOLD);
+    std::cout << "[3]";
+    terminal_ctrl::restore_default_attributes();
+    std::cout << " : Grand  (30x30)  ▪▪▪\n";
+
+    std::cout << "\n";
+
+    terminal_ctrl::set_text_color(terminal_ctrl::ColorCode::LIGHTRED);
+    terminal_ctrl::set_font_style(terminal_ctrl::FontStyle::BOLD);
+    std::cout << "[ECHAP]";
+    terminal_ctrl::restore_default_attributes();
+    std::cout << " : Retour\n";
 }
 
-void draw_settings(){
+void draw_settings()
+{
+    terminal_ctrl::set_text_color(terminal_ctrl::ColorCode::LIGHTGREEN);
+    std::cout << "╔═════════════╗\n";
+    std::cout << "║   OPTIONS   ║\n";
+    std::cout << "╚═════════════╝\n\n";
+    terminal_ctrl::restore_default_attributes();
+
+    std::cout << "Appuyez sur 1 ou 2 :\n\n";
+
+    terminal_ctrl::set_font_style(terminal_ctrl::FontStyle::BOLD);
+    std::cout << "[1]";
+    terminal_ctrl::restore_default_attributes();
+    std::cout << " - ZQSD activé\n";
+
+    terminal_ctrl::set_font_style(terminal_ctrl::FontStyle::BOLD);
+    std::cout << "[2]";
+    terminal_ctrl::restore_default_attributes();
+    std::cout << " - ZQSD désactivé\n\n";
+
+    if (use_zqsd) {
+        terminal_ctrl::set_text_color(terminal_ctrl::ColorCode::LIGHTGREEN);
+        std::cout << "ZQSD activé\n";
+        terminal_ctrl::restore_default_attributes();
+
+    } else {
+        terminal_ctrl::set_text_color(terminal_ctrl::ColorCode::LIGHTRED);
+        std::cout << "ZQSD désactivé\n";
+        terminal_ctrl::restore_default_attributes();
+
+    }
+
+    std::cout << "\n\n";
+    terminal_ctrl::set_text_color(terminal_ctrl::ColorCode::LIGHTRED);
+    terminal_ctrl::set_font_style(terminal_ctrl::FontStyle::BOLD);
+    std::cout << "[ECHAP]";
+    terminal_ctrl::restore_default_attributes();
+    std::cout << " : Retour au menu\n";
+}
+
+void draw_game_over(){
     terminal_ctrl::clear_screen();
     terminal_ctrl::set_cursor_position(1, 1);
-    std::cout << "OPTIONS\n";
-    std::cout << "1. Fleches\n";
-    std::cout << "2. ZQSD\n";
-    std::cout << "ECHAP : Retour\n";
+
+    terminal_ctrl::set_text_color(terminal_ctrl::ColorCode::LIGHTRED);
+    terminal_ctrl::set_font_style(terminal_ctrl::FontStyle::BOLD);
+    std::cout << "╔═════════════════╗\n";
+    std::cout << "║    GAME OVER    ║\n";
+    std::cout << "╚═════════════════╝\n";
+    terminal_ctrl::restore_default_attributes();
+
+    std::cout << "\n";
+    terminal_ctrl::set_text_color(terminal_ctrl::ColorCode::LIGHTCYAN);
+    terminal_ctrl::set_font_style(terminal_ctrl::FontStyle::BOLD);
+    std::cout << "Score : ";
+    std::cout << food.score;
+    terminal_ctrl::restore_default_attributes();
+    std::cout << "\n\n";
+
+    terminal_ctrl::set_text_color(terminal_ctrl::ColorCode::LIGHTCYAN);
+    terminal_ctrl::set_font_style(terminal_ctrl::FontStyle::BOLD);
+    std::cout << "[ENTER]";
+    terminal_ctrl::restore_default_attributes();
+    std::cout << " : Relancer le jeu\n";
+
+    terminal_ctrl::set_text_color(terminal_ctrl::ColorCode::LIGHTRED);
+    terminal_ctrl::set_font_style(terminal_ctrl::FontStyle::BOLD);
+    std::cout << "[ECHAP]";
+    terminal_ctrl::restore_default_attributes();
+    std::cout << " : Retour au menu\n";
 }
 
 // initialise le jeu
@@ -83,19 +206,22 @@ void draw()
     {
         for(int x{0}; x <= grid.width; x++)
         {
-            // dessine le tableau
             if(grid.is_wall({x, y})){
-                std::cout << "X";
+                terminal_ctrl::set_text_color(terminal_ctrl::ColorCode::WHITE);
+                std::cout << "▒▒";
             } else if (snake.is_snake({x, y})){
-                std::cout << "o";
+                terminal_ctrl::set_text_color(terminal_ctrl::ColorCode::LIGHTCYAN);
+                std::cout << "██";
             } else if(x == food.pos.x and y == food.pos.y){
-                std::cout << "Z";
+                terminal_ctrl::set_text_color(terminal_ctrl::ColorCode::LIGHTRED);
+                std::cout << "● ";
             } else {
-                std::cout << " ";
+                std::cout << "  ";
             }
         }
         std::cout << "\n";
     }
+    std::cout << "\nScore : " << food.score << "\n";
 }
 
 // revient au menu depuis le jeu, et quitte le jeu depuis le menu
@@ -146,11 +272,7 @@ int main() {
         }
 
         if(state == GameState::gameover){
-            terminal_ctrl::clear_screen();
-            std::cout << "tu as fait un score de " << food.score << " !\n";
-            std::cout << "gros nul!! appuie sur entrée pour recommencer\n";
-            std::cout << "appuie sur echap pour revenir au menu\n";
-
+            draw_game_over();
         }
 
         // touches non bloquantes
@@ -184,11 +306,11 @@ int main() {
 
             if (state == GameState::settings) {
                 if (key == terminal_ctrl::KeyCode::KEY_1) {
-                    use_zqsd = false;
+                    use_zqsd = true;
                     state = GameState::menu;
                 }
                 if (key == terminal_ctrl::KeyCode::KEY_2) {
-                    use_zqsd = true;
+                    use_zqsd = false;
                     state = GameState::menu;
                 }
             }
