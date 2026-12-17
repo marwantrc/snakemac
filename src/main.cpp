@@ -12,9 +12,13 @@
 // détermine si le jeu est actif ou pas
 bool running {true};
 
+// détermine si le tableau a été créé
+bool set_grid {false};
+
 // état du jeu
 enum class GameState {
     menu,
+    choice,
     game,
     gameover,
 };
@@ -24,15 +28,25 @@ GameState state {GameState::menu};
 // dessine le menu du jeu
 void draw_menu()
 {
-    std::cout << "Snake template\n";
+    std::cout << "SNAKE V.0.0.1\n";
     std::cout << "Appuyez sur Echap pour quitter\n";
     std::cout << "Lancez le jeu avec Entrée\n";
 }
 
 // on initialise les objets
-Grid grid{40, 20};
+Grid grid{1, 1};
 Snake snake{};
 Food food{};
+
+void draw_choice()
+{
+    terminal_ctrl::clear_screen();
+    terminal_ctrl::set_cursor_position(1, 1);
+    std::cout << "Choisissez la taille du plateau :\n";
+    std::cout << "1. Petit (15x15)\n";
+    std::cout << "2. Moyen (20x20)\n";
+    std::cout << "3. Grand (30x20)\n";
+}
 
 // initialise le jeu
 void start_new_game()
@@ -44,6 +58,13 @@ void start_new_game()
     snake.init_snake({1, 5}, 3);
     food.spawn_food(grid, snake);
     food.score = 0;
+}
+
+void choose_size(int size)
+{
+    grid.width = size;
+    grid.height = size;
+    start_new_game();
 }
 
 // dessine le jeu
@@ -72,7 +93,7 @@ void draw()
 void retour(){
     if(state == GameState::menu){
         running = false;
-    } else if(state == GameState::game or state == GameState::gameover){
+    } else if(state == GameState::game or state == GameState::gameover or state == GameState::choice){
         state = GameState::menu;
     }
 }
@@ -92,6 +113,10 @@ int main() {
         // fonctions appellées sur le menu et le jeu
         if(state == GameState::menu){
             draw_menu();
+        }
+
+        if(state == GameState::choice){
+            draw_choice();
         }
         
         if(state == GameState::game){
@@ -118,12 +143,22 @@ int main() {
         // touches non bloquantes
         while (std::optional<terminal_ctrl::KeyCode> const key { terminal_ctrl::get_key_non_blocking() }) {
 
-            if (*key == terminal_ctrl::KeyCode::KEY_ESCAPE) {
+            if (*key == terminal_ctrl::KeyCode::KEY_ESCAPE){
                 retour();
             }
 
-            if (*key == terminal_ctrl::KeyCode::KEY_ENTER and (state == GameState::menu or state == GameState::gameover)) {
-                start_new_game();
+            if (*key == terminal_ctrl::KeyCode::KEY_ENTER){
+                if (state == GameState::menu){
+                    state = GameState::choice;
+                } else if (state == GameState::gameover){
+                    start_new_game();
+                } 
+            }
+
+            if (state == GameState::choice){
+                if      (*key == terminal_ctrl::KeyCode::KEY_1) choose_size(15);
+                else if (*key == terminal_ctrl::KeyCode::KEY_2) choose_size(20);
+                else if (*key == terminal_ctrl::KeyCode::KEY_3) choose_size(30);
             }
             
             if (state == GameState::game){
