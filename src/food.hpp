@@ -1,7 +1,4 @@
-#ifndef FOOD_HPP
-#define FOOD_HPP
-
-#include <vector>
+#pragma once
 
 #include "position.hpp"
 
@@ -15,5 +12,3 @@ struct Food
     void spawn_food(Grid grid, Snake snake);
     void grow_snake(Grid grid, Snake& snake);
 };
-
-#endif

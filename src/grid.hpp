@@ -1,5 +1,4 @@
-#ifndef GRID_HPP
-#define GRID_HPP
+#pragma once
 
 #include <vector>
 #include "position.hpp"
@@ -16,5 +15,3 @@ struct Grid
     void init_walls();
     bool is_wall(position tile);
 };
-
-#endif

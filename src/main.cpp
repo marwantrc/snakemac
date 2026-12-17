@@ -24,6 +24,16 @@ enum class GameState {
 
 GameState state {GameState::menu};
 
+// Pour créer l'indication d'une touche à l'écran
+void draw_key(std::string key, std::string desc,terminal_ctrl::ColorCode color){
+    terminal_ctrl::set_text_color(color);
+    terminal_ctrl::set_font_style(terminal_ctrl::FontStyle::BOLD);
+    std::cout << "["<< key <<"]";
+    terminal_ctrl::restore_default_attributes();
+    std::cout << desc <<"\n";
+}
+
+
 // dessine le menu du jeu
 void draw_menu()
 {
@@ -36,30 +46,25 @@ void draw_menu()
     std::cout << "║   ▄▌▌▝▌▛▌▌▌▙▖  ║\n";
     std::cout << "║                ║\n";
     std::cout << "╚════════════════╝\n";
-
+    
+    
     terminal_ctrl::restore_default_attributes();
+    
+    std::cout << "\n";
+    
+    draw_key("ENTER", " : Lancer le jeu", terminal_ctrl::ColorCode::LIGHTCYAN);
+    draw_key("C", "     : Options", terminal_ctrl::ColorCode::LIGHTCYAN);
 
     std::cout << "\n";
     
-    terminal_ctrl::set_text_color(terminal_ctrl::ColorCode::LIGHTCYAN);
-    terminal_ctrl::set_font_style(terminal_ctrl::FontStyle::BOLD);
-    std::cout << "[ENTER]";
-    terminal_ctrl::restore_default_attributes();
-    std::cout << " : Lancer le jeu\n";
-
-    terminal_ctrl::set_text_color(terminal_ctrl::ColorCode::LIGHTCYAN);
-    terminal_ctrl::set_font_style(terminal_ctrl::FontStyle::BOLD);
-    std::cout << "[C]";
-    terminal_ctrl::restore_default_attributes();
-    std::cout << "     : Options\n";
+    draw_key("ECHAP", " : Quitter le jeu", terminal_ctrl::ColorCode::RED);
 
     std::cout << "\n";
 
-    terminal_ctrl::set_text_color(terminal_ctrl::ColorCode::LIGHTRED);
-    terminal_ctrl::set_font_style(terminal_ctrl::FontStyle::BOLD);
-    std::cout << "[ECHAP]";
-    terminal_ctrl::restore_default_attributes();
-    std::cout << " : Quitter le jeu\n";
+    terminal_ctrl::set_text_color(terminal_ctrl::ColorCode::GREY);
+    terminal_ctrl::set_font_style(terminal_ctrl::FontStyle::ITALIC);
+    std::cout << "════════════════════\n";
+    std::cout << "ZAZA - Projet de cours pour l'IMAC\n";
 }
 
 // on initialise les objets
@@ -81,52 +86,28 @@ void draw_choice()
 
     std::cout << "\n";
 
-    terminal_ctrl::set_text_color(terminal_ctrl::ColorCode::LIGHTCYAN);
-    terminal_ctrl::set_font_style(terminal_ctrl::FontStyle::BOLD);
-    std::cout << "[1]";
-    terminal_ctrl::restore_default_attributes();
-    std::cout << " : Petit  (15x15)  ▪\n";
-
-    terminal_ctrl::set_text_color(terminal_ctrl::ColorCode::LIGHTCYAN);
-    terminal_ctrl::set_font_style(terminal_ctrl::FontStyle::BOLD);
-    std::cout << "[2]";
-    terminal_ctrl::restore_default_attributes();
-    std::cout << " : Moyen  (20x20)  ▪▪\n";
-
-    terminal_ctrl::set_text_color(terminal_ctrl::ColorCode::LIGHTCYAN);
-    terminal_ctrl::set_font_style(terminal_ctrl::FontStyle::BOLD);
-    std::cout << "[3]";
-    terminal_ctrl::restore_default_attributes();
-    std::cout << " : Grand  (30x30)  ▪▪▪\n";
+    draw_key("1", " : Petit  (15x15)  ▪", terminal_ctrl::ColorCode::LIGHTCYAN);
+    draw_key("2", " : Moyen  (20x20)  ▪▪", terminal_ctrl::ColorCode::LIGHTCYAN);
+    draw_key("3", " : Grand  (30x30)  ▪▪▪", terminal_ctrl::ColorCode::LIGHTCYAN);
 
     std::cout << "\n";
 
-    terminal_ctrl::set_text_color(terminal_ctrl::ColorCode::LIGHTRED);
-    terminal_ctrl::set_font_style(terminal_ctrl::FontStyle::BOLD);
-    std::cout << "[ECHAP]";
-    terminal_ctrl::restore_default_attributes();
-    std::cout << " : Retour\n";
+    draw_key("ECHAP", " : Retour", terminal_ctrl::ColorCode::RED);
+
 }
 
 void draw_settings()
 {
-    terminal_ctrl::set_text_color(terminal_ctrl::ColorCode::LIGHTGREEN);
+    terminal_ctrl::set_text_color(terminal_ctrl::ColorCode::LIGHTCYAN);
     std::cout << "╔═════════════╗\n";
     std::cout << "║   OPTIONS   ║\n";
     std::cout << "╚═════════════╝\n\n";
     terminal_ctrl::restore_default_attributes();
 
-    std::cout << "Appuyez sur 1 ou 2 :\n\n";
+    draw_key("1", " : ZQSD activé", terminal_ctrl::ColorCode::LIGHTCYAN);
+    draw_key("2", " : ZQSD désactivé", terminal_ctrl::ColorCode::LIGHTCYAN);
 
-    terminal_ctrl::set_font_style(terminal_ctrl::FontStyle::BOLD);
-    std::cout << "[1]";
-    terminal_ctrl::restore_default_attributes();
-    std::cout << " - ZQSD activé\n";
-
-    terminal_ctrl::set_font_style(terminal_ctrl::FontStyle::BOLD);
-    std::cout << "[2]";
-    terminal_ctrl::restore_default_attributes();
-    std::cout << " - ZQSD désactivé\n\n";
+    std::cout << "\n";
 
     if (use_zqsd) {
         terminal_ctrl::set_text_color(terminal_ctrl::ColorCode::LIGHTGREEN);
@@ -140,12 +121,9 @@ void draw_settings()
 
     }
 
-    std::cout << "\n\n";
-    terminal_ctrl::set_text_color(terminal_ctrl::ColorCode::LIGHTRED);
-    terminal_ctrl::set_font_style(terminal_ctrl::FontStyle::BOLD);
-    std::cout << "[ECHAP]";
-    terminal_ctrl::restore_default_attributes();
-    std::cout << " : Retour au menu\n";
+    std::cout << "\n";
+
+    draw_key("ECHAP", " : Retour", terminal_ctrl::ColorCode::RED);
 }
 
 void draw_game_over(){
@@ -167,17 +145,12 @@ void draw_game_over(){
     terminal_ctrl::restore_default_attributes();
     std::cout << "\n\n";
 
-    terminal_ctrl::set_text_color(terminal_ctrl::ColorCode::LIGHTCYAN);
-    terminal_ctrl::set_font_style(terminal_ctrl::FontStyle::BOLD);
-    std::cout << "[ENTER]";
-    terminal_ctrl::restore_default_attributes();
-    std::cout << " : Relancer le jeu\n";
+    draw_key("ENTER", " : Relancer une partie", terminal_ctrl::ColorCode::LIGHTCYAN);
 
-    terminal_ctrl::set_text_color(terminal_ctrl::ColorCode::LIGHTRED);
-    terminal_ctrl::set_font_style(terminal_ctrl::FontStyle::BOLD);
-    std::cout << "[ECHAP]";
-    terminal_ctrl::restore_default_attributes();
-    std::cout << " : Retour au menu\n";
+    std::cout << "\n";
+
+    draw_key("ECHAP", " : Retour", terminal_ctrl::ColorCode::RED);
+
 }
 
 // initialise le jeu

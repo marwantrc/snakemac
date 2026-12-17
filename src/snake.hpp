@@ -1,5 +1,4 @@
-#ifndef SNAKE_HPP
-#define SNAKE_HPP
+#pragma once
 
 #include <vector>
 #include <terminal_ctrl.hpp>
@@ -34,5 +33,3 @@ struct Snake{
     bool is_snake(position tile);
     void change_direction(terminal_ctrl::KeyCode key);
 };
-
-#endif
